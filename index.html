@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Propulsion System – MPU | Kalkulator & Rumus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --navy-lighter: #334155;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --blue: #2563eb;
+            --blue-light: #3b82f6;
+            --blue-dark: #1d4ed8;
+            --blue-bg: #eff6ff;
+            --green: #10b981;
+            --green-bg: #ecfdf5;
+            --red: #ef4444;
+            --red-bg: #fef2f2;
+            --yellow: #f59e0b;
+            --yellow-bg: #fffbeb;
+            --orange: #f97316;
+            --orange-bg: #fff7ed;
+            --purple: #8b5cf6;
+            --purple-bg: #f5f3ff;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-xs: 6px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 275px;
+        }
+
+        body.dark-mode {
+            --white: #1a1f2e;
+            --gray-50: #1a1f2e;
+            --gray-100: #222838;
+            --gray-200: #2d3548;
+            --gray-300: #3d4758;
+            --gray-400: #6b7280;
+            --gray-500: #9ca3af;
+            --gray-600: #d1d5db;
+            --gray-700: #e5e7eb;
+            --gray-800: #f3f4f6;
+            --navy: #0a0f1a;
+            --navy-light: #111827;
+            --blue-bg: #1a2740;
+            --green-bg: #1a2e24;
+            --red-bg: #2e1a1a;
+            --yellow-bg: #2e2a1a;
+            --orange-bg: #2e241a;
+            --purple-bg: #1e1a30;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+        }
+        body.dark-mode {
+            background-color: #111827;
+            color: #e5e7eb;
+        }
+        body.dark-mode .card {
+            background-color: #1a1f2e;
+            border-color: #2d3548;
+        }
+        body.dark-mode .sidebar {
+            background-color: #0a0f1a;
+        }
+        body.dark-mode .main-content {
+            background-color: #111827;
+        }
+        body.dark-mode input,
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background-color: #222838;
+            border-color: #3d4758;
+            color: #e5e7eb;
+        }
+        body.dark-mode .result-box {
+            background-color: #1a2740;
+        }
+        body.dark-mode table th {
+            background-color: #1e293b;
+        }
+        body.dark-mode table td {
+            border-color: #2d3548;
+        }
+        body.dark-mode .log-table input {
+            background-color: #222838;
+            color: #e5e7eb;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 15px;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #0f172a 0%, #1a2744 100%);
+            color: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+        .sidebar-header {
+            padding: 22px 18px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        .sidebar-header .logo-icon {
+            font-size: 38px;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .sidebar-header h2 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+        .sidebar-header .subtitle {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin-top: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .sidebar-header .dosen {
+            font-size: 0.66rem;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .sidebar-nav {
+            flex: 1;
+            padding: 8px 0;
+            list-style: none;
+        }
+        .sidebar-nav li {
+            margin: 2px 8px;
+            border-radius: var(--radius-xs);
+            transition: var(--transition);
+        }
+        .sidebar-nav li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: var(--radius-xs);
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-nav li a i {
+            width: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .sidebar-nav li a:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border-left-color: rgba(255, 255, 255, 0.3);
+        }
+        .sidebar-nav li.active a {
+            background: rgba(37, 99, 235, 0.35);
+            color: #ffffff;
+            font-weight: 600;
+            border-left-color: var(--blue-light);
+            box-shadow: inset 0 0 20px rgba(37, 99, 235, 0.2);
+        }
+        .sidebar-footer {
+            padding: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .dark-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+            justify-content: center;
+        }
+        .dark-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 24px 28px 40px;
+            transition: margin-left 0.35s ease, background-color 0.3s;
+            max-width: 1350px;
+            width: 100%;
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 200;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+        .hamburger:hover {
+            background: var(--blue);
+            transform: scale(1.05);
+        }
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 99;
+            transition: opacity 0.3s;
+        }
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* SECTION */
+        .section {
+            display: none;
+            animation: fadeSlideIn 0.4s ease-out;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            margin-bottom: 24px;
+        }
+        .page-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+        }
+        body.dark-mode .page-header h1 {
+            color: #f1f5f9;
+        }
+        .page-header .breadcrumb {
+            font-size: 0.78rem;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 18px;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .card-header i {
+            font-size: 1.2rem;
+            color: var(--blue);
+            background: var(--blue-bg);
+            padding: 9px;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        body.dark-mode .card-header h3 {
+            color: #e5e7eb;
+        }
+
+        /* METRIC CARDS */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .metric-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            cursor: default;
+        }
+        .metric-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .metric-card .icon-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .metric-card .value {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        body.dark-mode .metric-card .value {
+            color: #f1f5f9;
+        }
+        .metric-card .label {
+            font-size: 0.74rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+        .icon-blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+        .icon-green {
+            background: #ecfdf5;
+            color: #10b981;
+        }
+        .icon-yellow {
+            background: #fffbeb;
+            color: #f59e0b;
+        }
+        .icon-red {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+        .icon-orange {
+            background: #fff7ed;
+            color: #f97316;
+        }
+        .icon-purple {
+            background: #f5f3ff;
+            color: #8b5cf6;
+        }
+
+        /* FORM */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        body.dark-mode .form-group label {
+            color: #cbd5e1;
+        }
+        .form-group input,
+        .form-group select {
+            padding: 10px 14px;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius-xs);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--gray-800);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-xs);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--blue-dark);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--blue);
+            color: var(--blue);
+        }
+        .btn-outline:hover {
+            background: var(--blue-bg);
+        }
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.73rem;
+        }
+
+        /* RESULT BOX */
+        .result-box {
+            background: var(--blue-bg);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--navy);
+            transition: var(--transition);
+        }
+        body.dark-mode .result-box {
+            color: #bfdbfe;
+        }
+        .result-box .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--blue);
+        }
+        body.dark-mode .result-box .result-value {
+            color: #60a5fa;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .badge-normal {
+            background: #ecfdf5;
+            color: #059669;
+        }
+        .badge-warning {
+            background: #fffbeb;
+            color: #d97706;
+        }
+        .badge-critical {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        body.dark-mode .badge-normal {
+            background: #1a2e24;
+            color: #34d399;
+        }
+        body.dark-mode .badge-warning {
+            background: #2e2a1a;
+            color: #fbbf24;
+        }
+        body.dark-mode .badge-critical {
+            background: #2e1a1a;
+            color: #f87171;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        table th {
+            background: var(--gray-100);
+            padding: 9px 10px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-300);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .log-table input {
+            width: 75px;
+            padding: 5px 7px;
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            text-align: center;
+        }
+
+        /* FORMULA DISPLAY */
+        .formula-box {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+        body.dark-mode .formula-box {
+            background: #1e293b;
+            border-color: #3d4758;
+            color: #e2e8f0;
+        }
+
+        /* INSIGHT BOX */
+        .insight-box {
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            margin-top: 10px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--blue);
+            background: var(--blue-bg);
+            color: var(--navy);
+        }
+        body.dark-mode .insight-box {
+            color: #bfdbfe;
+        }
+        .insight-box.warning-insight {
+            border-left-color: var(--yellow);
+            background: var(--yellow-bg);
+            color: #92400e;
+        }
+        body.dark-mode .insight-box.warning-insight {
+            color: #fcd34d;
+        }
+        .insight-box.critical-insight {
+            border-left-color: var(--red);
+            background: var(--red-bg);
+            color: #991b1b;
+        }
+        body.dark-mode .insight-box.critical-insight {
+            color: #fca5a5;
+        }
+        .insight-box.success-insight {
+            border-left-color: var(--green);
+            background: var(--green-bg);
+            color: #065f46;
+        }
+        body.dark-mode .insight-box.success-insight {
+            color: #6ee7b7;
+        }
+
+        /* CHART */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 14px auto;
+            height: 300px;
+        }
+        .chart-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 18px;
+        }
+
+        /* CYCLE DIAGRAM */
+        .cycle-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .cycle-step {
+            background: var(--blue-bg);
+            border: 1.5px solid var(--blue);
+            border-radius: 10px;
+            padding: 10px 14px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            min-width: 70px;
+            color: var(--navy);
+        }
+        body.dark-mode .cycle-step {
+            background: #1a2740;
+            color: #bfdbfe;
+        }
+        .cycle-arrow {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        .footer-text {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--gray-400);
+            margin-top: 30px;
+            padding-top: 14px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 14px;
+            }
+            .hamburger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .sidebar-overlay.active {
+                display: block;
+            }
+            .metrics-grid {
+                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                gap: 8px;
+            }
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+            .card {
+                padding: 14px;
+            }
+            .page-header h1 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu" title="Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo-icon">⚙️</span>
+            <h2>Marine Propulsion<br>System – MPU</h2>
+            <p class="subtitle">Mesin Penggerak Utama</p>
+            <p class="dosen">Dosen: Rafael Sukirno,CE.</p>
+        </div>
+        <ul class="sidebar-nav">
+            <li class="ac tive" data-section="dashboard"><a onclick="navigateTo('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li data-section="heat-engine"><a onclick="navigateTo('heat-engine')"><i class="fas fa-fire"></i> Siklus Heat-Engine</a></li>
+            <li data-section="rankine"><a onclick="navigateTo('rankine')"><i class="fas fa-water"></i> Rankine Cycle</a></li>
+            <li data-section="diesel-engine"><a onclick="navigateTo('diesel-engine')"><i class="fas fa-cogs"></i> Diesel Engine Calc</a></li>
+            <li data-section="combustion"><a onclick="navigateTo('combustion')"><i class="fas fa-flask"></i> Pembakaran & CV</a></li>
+            <li data-section="engine-log"><a onclick="navigateTo('engine-log')"><i class="fas fa-clipboard-list"></i> Engine Room Log</a></li>
+            <li data-section="case-studies"><a onclick="navigateTo('case-studies')"><i class="fas fa-book-open"></i> Studi Kasus</a></li>
+            <li data-section="graphs"><a onclick="navigateTo('graphs')"><i class="fas fa-chart-line"></i> Grafik Performa</a></li>
+            <li data-section="reference"><a onclick="navigateTo('reference')"><i class="fas fa-book"></i> Referensi</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i> <span>Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+        <!-- DASHBOARD -->
+        <section class="section active" id="sec-dashboard">
+            <div class="page-header">
+                <h1>📊 Dashboard MPU</h1>
+                <p class="breadcrumb">Home / Dashboard • Marine Propulsion System</p>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card"><div class="icon-circle icon-blue"><i class="fas fa-bolt"></i></div><div class="value" id="dash-power">9,480</div><div class="label">Power (kW)</div></div>
+                <div class="metric-card"><div class="icon-circle icon-green"><i class="fas fa-tachometer-alt"></i></div><div class="value" id="dash-rpm">127</div><div class="label">RPM</div></div>
+                <div class="metric-card"><div class="icon-circle icon-yellow"><i class="fas fa-gas-pump"></i></div><div class="value" id="dash-sfoc">185</div><div class="label">SFOC (g/kWh)</div></div>
+                <div class="metric-card"><div class="icon-circle icon-orange"><i class="fas fa-ship"></i></div><div class="value" id="dash-speed">14.5</div><div class="label">Speed (knot)</div></div>
+                <div class="metric-card"><div class="icon-circle icon-purple"><i class="fas fa-fire"></i></div><div class="value" id="dash-eff">42</div><div class="label">Eff. Termal (%)</div></div>
+                <div class="metric-card"><div class="icon-circle icon-red"><i class="fas fa-temperature-high"></i></div><div class="value" id="dash-temp">485</div><div class="label">T Max (°C)</div></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-info-circle"></i><h3>Informasi Mata Kuliah MPU</h3></div>
+                <p style="line-height:1.8;">
+                    <strong>Kode MK:</strong> T202216 | <strong>SKS:</strong> T=1, P=1 | <strong>Semester:</strong> II<br>
+                    <strong>Mata Kuliah:</strong> Mesin Penggerak Utama : Ketel Uap<br>
+                    <strong>Materi Utama:</strong><br>
+                    • Marine Diesel Engine (2-stroke & 4-stroke)<br>
+                    • Marine Steam Turbine (Rankine Cycle)<br>
+                    • Marine Gas Turbine (Joule/Brayton Cycle)<br>
+                    • Heat-Engine Cycles (Otto, Diesel, Dual, Joule)<br>
+                    • Fuel & Combustion (Calorific Value, Stoichiometry)<br>
+                    • Supercharging, Turbocharging, Engine Components<br>
+                    <strong>Referensi:</strong> Jackson & Morton (1990), Taylor (1990), MHRI Training Codes
+                </p>
+            </div>
+        </section>
+
+        <!-- HEAT-ENGINE CYCLES -->
+        <section class="section" id="sec-heat-engine">
+            <div class="page-header">
+                <h1>🔥 Siklus Heat-Engine</h1>
+                <p class="breadcrumb">Kalkulator / Otto, Diesel, Dual, Joule (Brayton)</p>
+            </div>
+            <!-- Otto Cycle -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-circle-notch"></i><h3>Siklus Otto (Spark Ignition)</h3></div>
+                <div class="formula-box">η = 1 − (1 / r<sup>γ−1</sup>) &nbsp;|&nbsp; r = V<sub>max</sub>/V<sub>min</sub> &nbsp;|&nbsp; γ = c<sub>p</sub>/c<sub>v</sub> ≈ 1.4</div>
+                <div class="cycle-diagram">
+                    <span class="cycle-step">1→2<br>Kompresi<br>Isentropik</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">2→3<br>Pembakaran<br>Volume Konstan</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">3→4<br>Ekspansi<br>Isentropik</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">4→1<br>Buang Panas<br>Volume Konstan</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Rasio Kompresi (r)</label><input type="number" id="otto-r" value="8" min="1" step="0.1"></div>
+                    <div class="form-group"><label>Gamma (γ)</label><input type="number" id="otto-gamma" value="1.4" min="1" step="0.01"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcOtto()"><i class="fas fa-play"></i> Hitung η</button></div>
+                </div>
+                <div class="result-box">Efisiensi Otto: <span class="result-value" id="otto-result">56.5%</span></div>
+            </div>
+            <!-- Diesel Cycle -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-circle-notch"></i><h3>Siklus Diesel (Compression Ignition)</h3></div>
+                <div class="formula-box">η = 1 − (1 / r<sup>γ−1</sup>) × [(ρ<sup>γ</sup> − 1) / (γ(ρ − 1))] &nbsp;|&nbsp; ρ = cut-off ratio</div>
+                <div class="cycle-diagram">
+                    <span class="cycle-step">1→2<br>Kompresi<br>Isentropik</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">2→3<br>Pembakaran<br>Tekanan Konstan</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">3→4<br>Ekspansi<br>Isentropik</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">4→1<br>Buang Panas<br>Volume Konstan</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Rasio Kompresi (r)</label><input type="number" id="diesel-r" value="16" min="1" step="0.1"></div>
+                    <div class="form-group"><label>Cut-off Ratio (ρ)</label><input type="number" id="diesel-rho" value="2.5" min="1" step="0.1"></div>
+                    <div class="form-group"><label>Gamma (γ)</label><input type="number" id="diesel-gamma" value="1.4" min="1" step="0.01"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcDiesel()"><i class="fas fa-play"></i> Hitung η</button></div>
+                </div>
+                <div class="result-box">Efisiensi Diesel: <span class="result-value" id="diesel-result">61.2%</span></div>
+            </div>
+            <!-- Dual Cycle -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-circle-notch"></i><h3>Siklus Dual (Modern Diesel)</h3></div>
+                <div class="formula-box">η = 1 − (1/r<sup>γ−1</sup>) × [(α·ρ<sup>γ</sup> − 1) / (α − 1 + α·γ(ρ − 1))] &nbsp;|&nbsp; α = P<sub>3</sub>/P<sub>2</sub></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Rasio Kompresi (r)</label><input type="number" id="dual-r" value="14" min="1" step="0.1"></div>
+                    <div class="form-group"><label>Pressure Ratio (α)</label><input type="number" id="dual-alpha" value="1.8" min="1" step="0.1"></div>
+                    <div class="form-group"><label>Cut-off Ratio (ρ)</label><input type="number" id="dual-rho" value="1.6" min="1" step="0.1"></div>
+                    <div class="form-group"><label>Gamma (γ)</label><input type="number" id="dual-gamma" value="1.4" min="1" step="0.01"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcDual()"><i class="fas fa-play"></i> Hitung η</button></div>
+                </div>
+                <div class="result-box">Efisiensi Dual: <span class="result-value" id="dual-result">63.8%</span></div>
+            </div>
+            <!-- Joule/Brayton Cycle -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-wind"></i><h3>Siklus Joule / Brayton (Gas Turbine)</h3></div>
+                <div class="formula-box">η = 1 − (1 / r<sub>p</sub><sup>(γ−1)/γ</sup>) &nbsp;|&nbsp; r<sub>p</sub> = P<sub>2</sub>/P<sub>1</sub> (pressure ratio)</div>
+                <div class="form-row">
+                    <div class="form-group"><label>Pressure Ratio (r<sub>p</sub>)</label><input type="number" id="joule-rp" value="10" min="1" step="0.1"></div>
+                    <div class="form-group"><label>Gamma (γ)</label><input type="number" id="joule-gamma" value="1.4" min="1" step="0.01"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcJoule()"><i class="fas fa-play"></i> Hitung η</button></div>
+                </div>
+                <div class="result-box">Efisiensi Joule: <span class="result-value" id="joule-result">48.2%</span></div>
+                <div class="insight-box success-insight">💡 <strong>Aplikasi:</strong> Marine Gas Turbine. Komponen: Compressor → Combustion Chamber → Turbine. Digunakan pada kapal cepat dan naval vessels.</div>
+            </div>
+        </section>
+
+        <!-- RANKINE CYCLE -->
+        <section class="section" id="sec-rankine">
+            <div class="page-header">
+                <h1>💧 Rankine Cycle (Steam Turbine)</h1>
+                <p class="breadcrumb">Kalkulator / Siklus Uap – Ketel Uap</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-water"></i><h3>Komponen Utama & Siklus Rankine</h3></div>
+                <div class="cycle-diagram">
+                    <span class="cycle-step">1→2<br>Pompa<br>Isentropik</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">2→3<br>Boiler<br>Isobarik</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">3→4<br>Turbin<br>Isentropik</span><span class="cycle-arrow">→</span>
+                    <span class="cycle-step">4→1<br>Kondensor<br>Isobarik</span>
+                </div>
+                <p style="font-size:0.82rem;color:var(--gray-500);margin:8px 0;">4 Komponen: <strong>Boiler</strong> (superheated steam) → <strong>Turbine</strong> (ekspansi adiabatik) → <strong>Condenser</strong> (vacuum) → <strong>Pump</strong> (feed water)</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-calculator"></i><h3>Estimasi Efisiensi Rankine</h3></div>
+                <div class="formula-box">η ≈ (h<sub>3</sub> − h<sub>4</sub>) / (h<sub>3</sub> − h<sub>2</sub>) &nbsp;|&nbsp; h = entalpi spesifik (kJ/kg)</div>
+                <div class="form-row">
+                    <div class="form-group"><label>h₁ (kondensat, kJ/kg)</label><input type="number" id="rank-h1" value="191.8" step="0.1"></div>
+                    <div class="form-group"><label>h₂ (setelah pompa, kJ/kg)</label><input type="number" id="rank-h2" value="200" step="0.1"></div>
+                    <div class="form-group"><label>h₃ (superheated, kJ/kg)</label><input type="number" id="rank-h3" value="3400" step="0.1"></div>
+                    <div class="form-group"><label>h₄ (exhaust turbin, kJ/kg)</label><input type="number" id="rank-h4" value="2200" step="0.1"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcRankine()"><i class="fas fa-play"></i> Hitung</button></div>
+                </div>
+                <div class="result-box">Efisiensi Rankine: <span class="result-value" id="rankine-result">37.5%</span></div>
+                <div class="insight-box">💡 <strong>Catatan:</strong> Kondensor dijaga vakum untuk meningkatkan efisiensi. Gland packing steam mencegah udara masuk ke turbin. Manoeuvring valve untuk kontrol maju/mundur.</div>
+            </div>
+            <!-- Steam Table Quick Ref -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-table"></i><h3>Tabel Uap Referensi (Steam Table)</h3></div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Kondisi</th><th>T (°C)</th><th>P (bar)</th><th>h<sub>f</sub> (kJ/kg)</th><th>h<sub>g</sub> (kJ/kg)</th><th>s<sub>g</sub> (kJ/kg·K)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Saturated (1 bar)</td><td>99.6</td><td>1.0</td><td>417.5</td><td>2675.4</td><td>7.359</td></tr>
+                            <tr><td>Saturated (10 bar)</td><td>179.9</td><td>10.0</td><td>762.6</td><td>2776.2</td><td>6.586</td></tr>
+                            <tr><td>Saturated (40 bar)</td><td>250.3</td><td>40.0</td><td>1087.4</td><td>2800.3</td><td>6.069</td></tr>
+                            <tr><td>Superheated (400°C, 40 bar)</td><td>400</td><td>40.0</td><td>—</td><td>3214.5</td><td>6.773</td></tr>
+                            <tr><td>Superheated (500°C, 60 bar)</td><td>500</td><td>60.0</td><td>—</td><td>3422.2</td><td>6.882</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIESEL ENGINE CALC -->
+        <section class="section" id="sec-diesel-engine">
+            <div class="page-header">
+                <h1>⚙️ Diesel Engine Calculator</h1>
+                <p class="breadcrumb">Kalkulator / Power, MEP, Supercharging</p>
+            </div>
+            <!-- Indicated Power -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-bolt"></i><h3>Indicated Power (IP) & Mean Effective Pressure (MEP)</h3></div>
+                <div class="formula-box">IP = (P<sub>m</sub> × L × A × N × n<sub>c</sub>) / 60 &nbsp;|&nbsp; P<sub>m</sub> = MEP (Pa), L = stroke (m), A = luas piston (m²), N = RPM, n<sub>c</sub> = jumlah silinder</div>
+                <div class="form-row">
+                    <div class="form-group"><label>MEP (bar)</label><input type="number" id="de-mep" value="18" step="0.1" min="0.1"></div>
+                    <div class="form-group"><label>Bore (mm)</label><input type="number" id="de-bore" value="500" step="1" min="1"></div>
+                    <div class="form-group"><label>Stroke (mm)</label><input type="number" id="de-stroke" value="2000" step="1" min="1"></div>
+                    <div class="form-group"><label>RPM</label><input type="number" id="de-rpm" value="127" step="1" min="1"></div>
+                    <div class="form-group"><label>Jumlah Silinder</label><input type="number" id="de-cyl" value="6" step="1" min="1"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Tipe Mesin</label><select id="de-type"><option value="2">2-Stroke</option><option value="4">4-Stroke</option></select></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcIndicatedPower()"><i class="fas fa-play"></i> Hitung IP</button></div>
+                </div>
+                <div class="result-box">
+                    <div>Indicated Power: <span class="result-value" id="de-ip">8,950 kW</span></div>
+                    <div style="font-size:0.82rem;margin-top:4px;">Brake Power (η<sub>m</sub>=85%): <strong id="de-bp">7,607 kW</strong> | Luas Piston: <strong id="de-area">0.196 m²</strong></div>
+                </div>
+            </div>
+            <!-- Supercharging -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-fan"></i><h3>Supercharging – PV = mRT</h3></div>
+                <div class="formula-box">P × V = m × R × T &nbsp;|&nbsp; R<sub>udara</sub> = 287 J/kg·K &nbsp;|&nbsp; ρ = P/(R×T)</div>
+                <div class="form-row">
+                    <div class="form-group"><label>Tekanan Supercharge (bar abs)</label><input type="number" id="sc-p" value="3.5" step="0.1" min="0.1"></div>
+                    <div class="form-group"><label>Suhu Setelah Cooler (°C)</label><input type="number" id="sc-t" value="45" step="1"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcSupercharge()"><i class="fas fa-play"></i> Hitung Densitas</button></div>
+                </div>
+                <div class="result-box">
+                    Densitas Udara: <span class="result-value" id="sc-density">3.83 kg/m³</span>
+                    <span style="font-size:0.8rem;"> (≈ <span id="sc-compare">3.2×</span> atmosfer)</span>
+                </div>
+                <div class="insight-box success-insight">💡 <strong>Supercharging</strong> meningkatkan massa udara masuk silinder → lebih banyak O₂ → pembakaran lebih sempurna → power naik. Tekanan tipikal: 2–4 bar abs.</div>
+            </div>
+            <!-- SFOC & Energy Distribution -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-pie"></i><h3>Distribusi Energi & SFOC</h3></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Power (kW)</label><input type="number" id="sfoc2-power" value="9480" min="1"></div>
+                    <div class="form-group"><label>Konsumsi BBM (ton/jam)</label><input type="number" id="sfoc2-fuel" value="1.75" step="0.01" min="0.01"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcSFOC2()"><i class="fas fa-play"></i> Hitung</button></div>
+                </div>
+                <div class="result-box">
+                    SFOC: <span class="result-value" id="sfoc2-result">184.6 g/kWh</span>
+                    &nbsp;<span class="badge badge-normal" id="sfoc2-badge">NORMAL</span>
+                </div>
+                <div style="margin-top:10px;font-size:0.82rem;">
+                    <strong>Distribusi Energi (Estimasi):</strong><br>
+                    • Output sebagai useful work: <strong>~42%</strong><br>
+                    • Panas ke cooling media: <strong>~25%</strong><br>
+                    • Energi di exhaust gas: <strong>~28%</strong><br>
+                    • Gesekan mesin: <strong>~4%</strong><br>
+                    • Radiasi: <strong>~1%</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMBUSTION & CALORIFIC VALUE -->
+        <section class="section" id="sec-combustion">
+            <div class="page-header">
+                <h1>🧪 Pembakaran & Nilai Kalor (Calorific Value)</h1>
+                <p class="breadcrumb">Kalkulator / Fuel Combustion</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-flask"></i><h3>Reaksi Pembakaran & Calorific Value</h3></div>
+                <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:10px;">
+                    <strong>Unsur mudah terbakar:</strong> Carbon (C), Hydrogen (H₂), Sulphur (S).<br>
+                    <strong>CV Carbon:</strong> ~33,700 kJ/kg | <strong>CV Hydrogen:</strong> ~141,800 kJ/kg | <strong>CV Sulphur:</strong> ~9,300 kJ/kg
+                </p>
+                <div class="formula-box">CV<sub>bahan bakar</sub> ≈ (C% × 33700 + H% × 141800 + S% × 9300) / 100 &nbsp;(kJ/kg)</div>
+                <div class="form-row">
+                    <div class="form-group"><label>Karbon C (%)</label><input type="number" id="fuel-c" value="85" step="0.1" min="0" max="100"></div>
+                    <div class="form-group"><label>Hidrogen H₂ (%)</label><input type="number" id="fuel-h" value="12" step="0.1" min="0" max="100"></div>
+                    <div class="form-group"><label>Sulphur S (%)</label><input type="number" id="fuel-s" value="2.5" step="0.1" min="0" max="100"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcCV()"><i class="fas fa-play"></i> Hitung CV</button></div>
+                </div>
+                <div class="result-box">
+                    Calorific Value: <span class="result-value" id="cv-result">45,856 kJ/kg</span>
+                    <span style="font-size:0.8rem;"> (≈ <span id="cv-kcal">10,950</span> kcal/kg)</span>
+                </div>
+                <div class="insight-box">💡 <strong>Marine Fuel Oil (HFO/MFO):</strong> CV tipikal 40,000–46,000 kJ/kg. Sulphur dalam BBM marine diatur MARPOL Annex VI (max 0.5% global, 0.1% ECA).</div>
+            </div>
+            <!-- Stoichiometric Air -->
+            <div class="card">
+                <div class="card-header"><i class="fas fa-wind"></i><h3>Kebutuhan Udara Stoichiometric</h3></div>
+                <div class="formula-box">O₂ needed = (C/12 + H/4 + S/32) mol/kg fuel &nbsp;|&nbsp; Udara = O₂ / 0.21</div>
+                <div class="form-row">
+                    <div class="form-group"><label>Fuel Flow (ton/jam)</label><input type="number" id="stoich-fuel" value="1.75" step="0.01" min="0.01"></div>
+                    <div class="form-group" style="justify-content:flex-end;"><button class="btn btn-primary" onclick="calcStoich()"><i class="fas fa-play"></i> Hitung Kebutuhan Udara</button></div>
+                </div>
+                <div class="result-box">
+                    Udara Stoichiometric: <span class="result-value" id="stoich-air">25.1 ton/jam</span>
+                    <span style="font-size:0.8rem;"> (≈ <span id="stoich-ratio">14.3</span> kg udara / kg fuel)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENGINE ROOM LOG -->
+        <section class="section" id="sec-engine-log">
+            <div class="page-header">
+                <h1>📋 Engine Room Log Simulator</h1>
+                <p class="breadcrumb">Simulasi / Log Book Kamar Mesin</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-clipboard-list"></i><h3>Input Data Operasional Mesin</h3></div>
+                <div style="overflow-x:auto;">
+                    <table class="log-table">
+                        <thead><tr><th>#</th><th>RPM</th><th>Power (kW)</th><th>Fuel (ton/jam)</th><th>Speed (knot)</th><th>Slip (%)</th><th>Temp Exh (°C)</th><th>Status</th></tr></thead>
+                        <tbody id="logTableBody"></tbody>
+                    </table>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" onclick="addLogRow()"><i class="fas fa-plus"></i> Tambah Baris</button>
+                    <button class="btn btn-primary btn-sm" onclick="analyzeLog()"><i class="fas fa-magnifying-glass-chart"></i> Analyze</button>
+                    <button class="btn btn-danger btn-sm" onclick="clearLog()"><i class="fas fa-trash"></i> Clear</button>
+                </div>
+                <div id="log-summary" style="margin-top:12px;"></div>
+            </div>
+        </section>
+
+        <!-- STUDI KASUS -->
+        <section class="section" id="sec-case-studies">
+            <div class="page-header">
+                <h1>📘 Studi Kasus – Auto Analysis</h1>
+                <p class="breadcrumb">Edukasi / Analisa Kasus Operasional</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-exclamation-triangle"></i><h3>Kasus 1: Slip Propeller Tinggi</h3></div>
+                <p>RPM=127, Pitch=4.8m, Speed aktual=10.5 knot. Speed teoritis tanpa slip ≈ 18.3 knot.</p>
+                <button class="btn btn-primary btn-sm" onclick="analyzeCase1()"><i class="fas fa-play"></i> Analisa</button>
+                <div id="case1-result" style="margin-top:10px;"></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-exclamation-circle"></i><h3>Kasus 2: SFOC Boros</h3></div>
+                <p>Power=9,480 kW, Konsumsi BBM=2.1 ton/jam → SFOC tinggi.</p>
+                <button class="btn btn-primary btn-sm" onclick="analyzeCase2()"><i class="fas fa-play"></i> Analisa</button>
+                <div id="case2-result" style="margin-top:10px;"></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-radiation"></i><h3>Kasus 3: Overload Engine</h3></div>
+                <p>Power terukur=10,800 kW, MCR=9,480 kW (114% MCR).</p>
+                <button class="btn btn-primary btn-sm" onclick="analyzeCase3()"><i class="fas fa-play"></i> Analisa</button>
+                <div id="case3-result" style="margin-top:10px;"></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-temperature-high"></i><h3>Kasus 4: Supercharging Tidak Optimal</h3></div>
+                <p>Tekanan supercharge=2.0 bar abs, suhu setelah cooler=65°C. Densitas udara rendah.</p>
+                <button class="btn btn-primary btn-sm" onclick="analyzeCase4()"><i class="fas fa-play"></i> Analisa</button>
+                <div id="case4-result" style="margin-top:10px;"></div>
+            </div>
+        </section>
+
+        <!-- GRAFIK -->
+        <section class="section" id="sec-graphs">
+            <div class="page-header">
+                <h1>📈 Grafik Performa</h1>
+                <p class="breadcrumb">Visualisasi / Chart.js</p>
+            </div>
+            <div class="charts-grid">
+                <div class="card"><div class="card-header"><i class="fas fa-chart-line"></i><h3>Power vs RPM</h3></div><div class="chart-container"><canvas id="chartPowerRPM"></canvas></div></div>
+                <div class="card"><div class="card-header"><i class="fas fa-chart-bar"></i><h3>Fuel vs Speed (Power ∝ V³)</h3></div><div class="chart-container"><canvas id="chartFuelSpeed"></canvas></div></div>
+                <div class="card"><div class="card-header"><i class="fas fa-chart-pie"></i><h3>Efisiensi vs Rasio Kompresi (Diesel)</h3></div><div class="chart-container"><canvas id="chartEffComp"></canvas></div></div>
+                <div class="card"><div class="card-header"><i class="fas fa-chart-area"></i><h3>Rankine Efficiency vs Steam Temp</h3></div><div class="chart-container"><canvas id="chartRankineT"></canvas></div></div>
+            </div>
+        </section>
+
+        <!-- REFERENSI -->
+        <section class="section" id="sec-reference">
+            <div class="page-header">
+                <h1>📚 Referensi & Pustaka</h1>
+                <p class="breadcrumb">Informasi / Daftar Pustaka MPU</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-book"></i><h3>Buku Referensi Utama</h3></div>
+                <ol style="line-height:2;padding-left:20px;">
+                    <li>Jackson, L. and Morton, T.D. – <em>General Engineering Knowledge for Marine Engineers</em>, 5th ed. London, Thomas Reed Publications Ltd, 1990 (ISBN 09-47-63776-1)</li>
+                    <li>Jel, R. – <em>Basic Engineering Thermodynamics in S.I. Units</em>, 5th ed. Harlow, Longman, 1996 (ISBN 05-82-25629-1)</li>
+                    <li>Morton, T.D. – <em>Motor Engineering Knowledge for Marine Engineers</em>, London, Thomas Reed Publications Ltd, 1994 (ISBN 09-01-2856-4)</li>
+                    <li>Taylor, D.A. – <em>Introduction to Marine Engineering</em>, 2nd ed. London, Butterworth, 1990 (ISBN 07-50-6253-9)</li>
+                    <li>MHRI Training Codes: Handling and treatment of heavy fuels (Code No. 143), Fuel oil burner theory (Code No. 604), Internal care of marine boilers (Code No. 150), Centrifugal pumps (Code No. 9), Marine steam turbine plant</li>
+                </ol>
+            </div>
+        </section>
+
+        <p class="footer-text">© 2025 Marine Propulsion System – MPU | Dosen: Monika Retno Gunarti, M.Pd., M.Mar. | Dibuat untuk media pembelajaran taruna D-III Teknika</p>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        (function() {
+            let chartInstances = {};
+            let logData = [];
+
+            // NAVIGASI
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const allSections = document.querySelectorAll('.section');
+            const allNavItems = document.querySelectorAll('.sidebar-nav li');
+
+            window.navigateTo = function(sectionId) {
+                allSections.forEach(sec => sec.classList.remove('active'));
+                const target = document.getElementById('sec-' + sectionId);
+                if (target) target.classList.add('active');
+                allNavItems.forEach(li => li.classList.remove('active'));
+                const navItem = document.querySelector(`.sidebar-nav li[data-section="${sectionId}"]`);
+                if (navItem) navItem.classList.add('active');
+                closeSidebar();
+                if (sectionId === 'graphs') setTimeout(initAllCharts, 200);
+                document.getElementById('mainContent').scrollTop = 0;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            function openSidebar() { sidebar.classList.add('open');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; }
+
+            function closeSidebar() { sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+                document.body.style.overflow = ''; }
+            hamburgerBtn.addEventListener('click', () => { sidebar.classList.contains('open') ? closeSidebar() :
+                openSidebar(); });
+            overlay.addEventListener('click', closeSidebar);
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+
+            // DARK MODE
+            const darkToggle = document.getElementById('darkToggle');
+            if (localStorage.getItem('mpu-dark-mode') === 'true') {
+                document.body.classList.add('dark-mode');
+                darkToggle.querySelector('i').className = 'fas fa-sun';
+                darkToggle.querySelector('span').textContent = 'Light Mode';
+            }
+            darkToggle.addEventListener('click', () => {
+                const isDark = document.body.classList.toggle('dark-mode');
+                localStorage.setItem('mpu-dark-mode', isDark);
+                darkToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+                darkToggle.querySelector('span').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+                updateAllChartColors();
+            });
+
+            // KALKULATOR: OTTO
+            window.calcOtto = function() {
+                const r = parseFloat(document.getElementById('otto-r').value) || 1;
+                const gamma = parseFloat(document.getElementById('otto-gamma').value) || 1.4;
+                const eta = (1 - Math.pow(r, 1 - gamma)) * 100;
+                document.getElementById('otto-result').textContent = eta.toFixed(1) + '%';
+            };
+
+            // KALKULATOR: DIESEL CYCLE
+            window.calcDiesel = function() {
+                const r = parseFloat(document.getElementById('diesel-r').value) || 1;
+                const rho = parseFloat(document.getElementById('diesel-rho').value) || 1;
+                const gamma = parseFloat(document.getElementById('diesel-gamma').value) || 1.4;
+                const term = (Math.pow(rho, gamma) - 1) / (gamma * (rho - 1));
+                const eta = (1 - Math.pow(r, 1 - gamma) * term) * 100;
+                document.getElementById('diesel-result').textContent = Math.max(0, eta).toFixed(1) + '%';
+            };
+
+            // KALKULATOR: DUAL CYCLE
+            window.calcDual = function() {
+                const r = parseFloat(document.getElementById('dual-r').value) || 1;
+                const alpha = parseFloat(document.getElementById('dual-alpha').value) || 1;
+                const rho = parseFloat(document.getElementById('dual-rho').value) || 1;
+                const gamma = parseFloat(document.getElementById('dual-gamma').value) || 1.4;
+                const num = alpha * Math.pow(rho, gamma) - 1;
+                const denom = alpha - 1 + alpha * gamma * (rho - 1);
+                const eta = (1 - Math.pow(r, 1 - gamma) * (num / denom)) * 100;
+                document.getElementById('dual-result').textContent = Math.max(0, eta).toFixed(1) + '%';
+            };
+
+            // KALKULATOR: JOULE
+            window.calcJoule = function() {
+                const rp = parseFloat(document.getElementById('joule-rp').value) || 1;
+                const gamma = parseFloat(document.getElementById('joule-gamma').value) || 1.4;
+                const eta = (1 - Math.pow(rp, (1 - gamma) / gamma)) * 100;
+                document.getElementById('joule-result').textContent = eta.toFixed(1) + '%';
+            };
+
+            // KALKULATOR: RANKINE
+            window.calcRankine = function() {
+                const h1 = parseFloat(document.getElementById('rank-h1').value) || 0;
+                const h2 = parseFloat(document.getElementById('rank-h2').value) || 0;
+                const h3 = parseFloat(document.getElementById('rank-h3').value) || 0;
+                const h4 = parseFloat(document.getElementById('rank-h4').value) || 0;
+                if (h3 <= h2 || h4 <= h1) { document.getElementById('rankine-result').textContent =
+                    'Input tidak valid'; return; }
+                const eta = ((h3 - h4) / (h3 - h2)) * 100;
+                document.getElementById('rankine-result').textContent = eta.toFixed(1) + '%';
+            };
+
+            // KALKULATOR: INDICATED POWER
+            window.calcIndicatedPower = function() {
+                const mepBar = parseFloat(document.getElementById('de-mep').value) || 0;
+                const bore = parseFloat(document.getElementById('de-bore').value) / 1000 || 0;
+                const stroke = parseFloat(document.getElementById('de-stroke').value) / 1000 || 0;
+                const rpm = parseFloat(document.getElementById('de-rpm').value) || 0;
+                const cyl = parseInt(document.getElementById('de-cyl').value) || 1;
+                const type = parseInt(document.getElementById('de-type').value);
+                const area = Math.PI * Math.pow(bore / 2, 2);
+                const mepPa = mepBar * 1e5;
+                const powerPerCycle = mepPa * stroke * area;
+                const cyclesPerSec = (type === 2) ? rpm / 60 : rpm / 120;
+                const ip = (powerPerCycle * cyclesPerSec * cyl) / 1000;
+                const bp = ip * 0.85;
+                document.getElementById('de-ip').textContent = ip.toLocaleString('id-ID', { maximumFractionDigits: 0 }) +
+                    ' kW';
+                document.getElementById('de-bp').textContent = bp.toLocaleString('id-ID', { maximumFractionDigits: 0 }) +
+                    ' kW';
+                document.getElementById('de-area').textContent = area.toFixed(3) + ' m²';
+            };
+
+            // KALKULATOR: SUPERCHARGING
+            window.calcSupercharge = function() {
+                const p = parseFloat(document.getElementById('sc-p').value) * 1e5 || 0;
+                const t = parseFloat(document.getElementById('sc-t').value) + 273.15 || 273.15;
+                const R = 287;
+                const density = p / (R * t);
+                const atmDensity = 1.225;
+                document.getElementById('sc-density').textContent = density.toFixed(2) + ' kg/m³';
+                document.getElementById('sc-compare').textContent = (density / atmDensity).toFixed(1) + '×';
+            };
+
+            // KALKULATOR: SFOC 2
+            window.calcSFOC2 = function() {
+                const fuel = parseFloat(document.getElementById('sfoc2-fuel').value) || 0;
+                const power = parseFloat(document.getElementById('sfoc2-power').value) || 1;
+                const sfoc = (fuel * 1e6) / power;
+                document.getElementById('sfoc2-result').textContent = sfoc.toFixed(1) + ' g/kWh';
+                const badge = document.getElementById('sfoc2-badge');
+                if (sfoc > 200) { badge.className = 'badge badge-critical';
+                    badge.textContent = 'BOROS'; } else if (sfoc > 190) { badge.className = 'badge badge-warning';
+                    badge.textContent = 'WASPADA'; } else { badge.className = 'badge badge-normal';
+                    badge.textContent = 'NORMAL'; }
+            };
+
+            // KALKULATOR: CALORIFIC VALUE
+            window.calcCV = function() {
+                const c = parseFloat(document.getElementById('fuel-c').value) || 0;
+                const h = parseFloat(document.getElementById('fuel-h').value) || 0;
+                const s = parseFloat(document.getElementById('fuel-s').value) || 0;
+                const cv = (c * 33700 + h * 141800 + s * 9300) / 100;
+                document.getElementById('cv-result').textContent = cv.toLocaleString('id-ID', {
+                    maximumFractionDigits: 0 }) + ' kJ/kg';
+                document.getElementById('cv-kcal').textContent = (cv / 4.1868).toLocaleString('id-ID', {
+                    maximumFractionDigits: 0 });
+            };
+
+            // KALKULATOR: STOICHIOMETRIC AIR
+            window.calcStoich = function() {
+                const fuel = parseFloat(document.getElementById('stoich-fuel').value) || 0;
+                const c = parseFloat(document.getElementById('fuel-c').value) || 85;
+                const h = parseFloat(document.getElementById('fuel-h').value) || 12;
+                const s = parseFloat(document.getElementById('fuel-s').value) || 2.5;
+                const o2mol = c / 12 + h / 4 + s / 32;
+                const airRatio = (o2mol * 32 / 0.21) / 100; // kg udara / kg fuel approx
+                const airTonPerJam = fuel * airRatio;
+                document.getElementById('stoich-air').textContent = airTonPerJam.toFixed(1) + ' ton/jam';
+                document.getElementById('stoich-ratio').textContent = airRatio.toFixed(1);
+            };
+
+            // ENGINE ROOM LOG
+            function initLogData() {
+                const saved = localStorage.getItem('mpu-log-data');
+                if (saved) { try { logData = JSON.parse(saved); } catch (e) { logData = []; } }
+                if (logData.length === 0) {
+                    logData = [
+                        { rpm: 127, power: 9480, fuel: 1.75, speed: 14.5, slip: 12, temp: 380, status: '' },
+                        { rpm: 127, power: 9200, fuel: 1.68, speed: 13.8, slip: 15, temp: 395, status: '' },
+                        { rpm: 127, power: 9000, fuel: 1.90, speed: 11.0, slip: 28, temp: 420, status: '' },
+                    ];
+                }
+                renderLogTable();
+            }
+
+            function renderLogTable() {
+                const tbody = document.getElementById('logTableBody');
+                tbody.innerHTML = '';
+                logData.forEach((row, i) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${i + 1}</td>
+                        <td><input type="number" value="${row.rpm}" data-col="rpm" data-idx="${i}" min="1"></td>
+                        <td><input type="number" value="${row.power}" data-col="power" data-idx="${i}" min="1"></td>
+                        <td><input type="number" value="${row.fuel}" data-col="fuel" data-idx="${i}" step="0.01" min="0.01"></td>
+                        <td><input type="number" value="${row.speed}" data-col="speed" data-idx="${i}" step="0.1" min="0.1"></td>
+                        <td><input type="number" value="${row.slip}" data-col="slip" data-idx="${i}" step="0.1" min="0" max="100"></td>
+                        <td><input type="number" value="${row.temp}" data-col="temp" data-idx="${i}" min="0"></td>
+                        <td><span class="badge" id="log-status-${i}">${row.status || '—'}</span></td>`;
+                    tbody.appendChild(tr);
+                });
+                tbody.querySelectorAll('input').forEach(input => {
+                    input.addEventListener('change', function() {
+                        const idx = parseInt(this.dataset.idx);
+                        const col = this.dataset.col;
+                        const val = ['fuel', 'speed', 'slip'].includes(col) ? parseFloat(this.value) :
+                            parseInt(this.value);
+                        if (!isNaN(val) && idx >= 0 && idx < logData.length) { logData[idx][col] = val;
+                            logData[idx].status = '';
+                            saveLogData();
+                            renderLogTable(); }
+                    });
+                });
+            }
+
+            function saveLogData() { localStorage.setItem('mpu-log-data', JSON.stringify(logData)); }
+            window.addLogRow = function() {
+                logData.push({ rpm: 127, power: 9480, fuel: 1.75, speed: 14.5, slip: 12, temp: 380, status: '' });
+                renderLogTable();
+                saveLogData();
+            };
+            window.clearLog = function() {
+                if (confirm('Hapus semua data log?')) { logData = [];
+                    renderLogTable();
+                    saveLogData();
+                    document.getElementById('log-summary').innerHTML = ''; }
+            };
+            window.analyzeLog = function() {
+                let warnings = 0,
+                    criticals = 0;
+                logData.forEach((row, i) => {
+                    const sfoc = row.power > 0 ? (row.fuel * 1e6) / row.power : 0;
+                    let status = 'Normal',
+                        sc = 'badge-normal';
+                    const issues = [];
+                    if (row.slip > 20) issues.push('Slip tinggi');
+                    if (sfoc > 200) issues.push('SFOC boros');
+                    if (row.temp > 410) issues.push('Overheat');
+                    if (issues.length >= 2) { status = 'Critical';
+                        sc = 'badge-critical';
+                        criticals++; } else if (issues.length === 1) { status = 'Warning';
+                        sc = 'badge-warning';
+                        warnings++; }
+                    logData[i].status = status;
+                    logData[i]._sc = sc;
+                });
+                renderLogTable();
+                logData.forEach((row, i) => {
+                    const badge = document.getElementById('log-status-' + i);
+                    if (badge && row._sc) { badge.className = 'badge ' + row._sc;
+                        badge.textContent = row.status; }
+                });
+                saveLogData();
+                const summary = document.getElementById('log-summary');
+                if (criticals > 0) summary.innerHTML =
+                    `<div class="insight-box critical-insight">🔴 ${criticals} CRITICAL – Perlu tindakan segera! ${warnings} warning.</div>`;
+                else if (warnings > 0) summary.innerHTML =
+                    `<div class="insight-box warning-insight">🟡 ${warnings} WARNING – Monitor dan jadwalkan perawatan.</div>`;
+                else summary.innerHTML =
+                    '<div class="insight-box success-insight">🟢 Semua parameter NORMAL – Operasi berjalan baik.</div>';
+            };
+
+            // STUDI KASUS
+            window.analyzeCase1 = function() {
+                const slip = ((18.3 - 10.5) / 18.3) * 100;
+                document.getElementById('case1-result').innerHTML =
+                    `<div class="insight-box critical-insight">🔴 Slip: ${slip.toFixed(1)}% (>20%). Diagnosa: Fouling propeller/lambung. Rekomendasi: Hull cleaning & propeller polishing.</div>`;
+            };
+            window.analyzeCase2 = function() {
+                const sfoc = (2.1 * 1e6) / 9480;
+                document.getElementById('case2-result').innerHTML =
+                    `<div class="insight-box critical-insight">🔴 SFOC=${sfoc.toFixed(1)} g/kWh. Diagnosa: Injector kotor/turbocharger surging. Rekomendasi: Servis fuel injection system.</div>`;
+            };
+            window.analyzeCase3 = function() {
+                document.getElementById('case3-result').innerHTML =
+                    `<div class="insight-box critical-insight">🔴 Overload 14% di atas MCR! SEGERA kurangi throttle. Risiko kerusakan permanen.</div>`;
+            };
+            window.analyzeCase4 = function() {
+                const density = (2.0 * 1e5) / (287 * 338.15);
+                document.getElementById('case4-result').innerHTML =
+                    `<div class="insight-box warning-insight">🟡 Densitas=${density.toFixed(2)} kg/m³ (rendah). Periksa air cooler dan turbocharger. Suhu setelah cooler terlalu tinggi (65°C).</div>`;
+            };
+
+            // CHARTS
+            function initAllCharts() {
+                const isDark = document.body.classList.contains('dark-mode');
+                const gc = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+                const tc = isDark ? '#94a3b8' : '#64748b';
+                const titleC = isDark ? '#cbd5e1' : '#475569';
+
+                // Power vs RPM
+                const ctx1 = document.getElementById('chartPowerRPM');
+                if (ctx1) {
+                    if (chartInstances['p1']) chartInstances['p1'].destroy();
+                    const rpm = [60, 70, 80, 90, 100, 110, 120, 127, 130];
+                    const pw = rpm.map(n => (2 * Math.PI * n * 712000) / 60000);
+                    chartInstances['p1'] = new Chart(ctx1, {
+                        type: 'line',
+                        data: { labels: rpm, datasets: [{ label: 'Power (kW)', data: pw,
+                                borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', fill: true,
+                                tension: 0.3, borderWidth: 2.5, pointRadius: 4,
+                                pointBackgroundColor: '#2563eb' }] },
+                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: titleC } } },
+                            scales: { x: { title: { display: true, text: 'RPM', color: titleC },
+                                    ticks: { color: tc }, grid: { color: gc } }, y: { title: { display: true,
+                                        text: 'Power (kW)', color: titleC }, ticks: { color: tc },
+                                    grid: { color: gc } } } }
+                    });
+                }
+                // Fuel vs Speed
+                const ctx2 = document.getElementById('chartFuelSpeed');
+                if (ctx2) {
+                    if (chartInstances['p2']) chartInstances['p2'].destroy();
+                    const spd = [8, 10, 12, 14, 16, 18, 20];
+                    const fuel = spd.map(v => 1.75 * Math.pow(v / 14.5, 3));
+                    chartInstances['p2'] = new Chart(ctx2, {
+                        type: 'bar',
+                        data: { labels: spd, datasets: [{ label: 'BBM (ton/jam)', data: fuel,
+                                backgroundColor: spd.map(v => v > 14.5 ? 'rgba(239,68,68,0.6)' :
+                                    'rgba(16,185,129,0.6)'), borderColor: spd.map(v => v > 14.5 ? '#ef4444' :
+                                    '#10b981'), borderWidth: 1.5, borderRadius: 6 }] },
+                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: titleC } } },
+                            scales: { x: { title: { display: true, text: 'Speed (knot)', color: titleC },
+                                    ticks: { color: tc }, grid: { color: gc } }, y: { title: { display: true,
+                                        text: 'BBM (ton/jam)', color: titleC }, ticks: { color: tc },
+                                    grid: { color: gc } } } }
+                    });
+                }
+                // Eff vs Compression Ratio
+                const ctx3 = document.getElementById('chartEffComp');
+                if (ctx3) {
+                    if (chartInstances['p3']) chartInstances['p3'].destroy();
+                    const rVals = [8, 10, 12, 14, 16, 18, 20, 22, 24];
+                    const effVals = rVals.map(r => (1 - Math.pow(r, -0.4)) * 100);
+                    chartInstances['p3'] = new Chart(ctx3, {
+                        type: 'line',
+                        data: { labels: rVals, datasets: [{ label: 'η Diesel (%)', data: effVals,
+                                borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)', fill: true,
+                                tension: 0.3, borderWidth: 2.5, pointRadius: 4,
+                            pointBackgroundColor: '#f59e0b' }] },
+                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: titleC } } },
+                            scales: { x: { title: { display: true, text: 'Rasio Kompresi (r)',
+                                        color: titleC }, ticks: { color: tc }, grid: { color: gc } },
+                                y: { title: { display: true, text: 'Efisiensi (%)', color: titleC },
+                                    ticks: { color: tc }, grid: { color: gc }, min: 40, max: 70 } } }
+                    });
+                }
+                // Rankine vs Steam Temp
+                const ctx4 = document.getElementById('chartRankineT');
+                if (ctx4) {
+                    if (chartInstances['p4']) chartInstances['p4'].destroy();
+                    const tVals = [300, 350, 400, 450, 500, 550, 600];
+                    const effRVals = tVals.map(t => 28 + (t - 300) * 0.035);
+                    chartInstances['p4'] = new Chart(ctx4, {
+                        type: 'line',
+                        data: { labels: tVals.map(t => t + '°C'), datasets: [{ label: 'η Rankine (%)',
+                                data: effRVals, borderColor: '#8b5cf6',
+                                backgroundColor: 'rgba(139,92,246,0.1)', fill: true, tension: 0.3,
+                                borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#8b5cf6' }] },
+                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: titleC } } },
+                            scales: { x: { title: { display: true, text: 'Suhu Superheated',
+                                        color: titleC }, ticks: { color: tc }, grid: { color: gc } },
+                                y: { title: { display: true, text: 'Efisiensi (%)', color: titleC },
+                                    ticks: { color: tc }, grid: { color: gc } } } }
+                    });
+                }
+            }
+
+            function updateAllChartColors() {
+                if (document.getElementById('sec-graphs').classList.contains('active')) initAllCharts();
+            }
+
+            // INIT
+            function initialize() {
+                initLogData();
+                calcOtto();
+                calcDiesel();
+                calcDual();
+                calcJoule();
+                calcRankine();
+                calcIndicatedPower();
+                calcSupercharge();
+                calcSFOC2();
+                calcCV();
+                calcStoich();
+                analyzeLog();
+            }
+            initialize();
+
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey || e.target.tagName === 'INPUT' || e.target.tagName ===
+                    'TEXTAREA') return;
+                const keys = { '1': 'dashboard', '2': 'heat-engine', '3': 'rankine', '4': 'diesel-engine',
+                    '5': 'combustion', '6': 'engine-log', '7': 'case-studies', '8': 'graphs', '9': 'reference' };
+                if (keys[e.key]) navigateTo(keys[e.key]);
+            });
+            console.log('✅ Marine Propulsion System – MPU siap digunakan.');
+            console.log('💡 Gunakan tombol angka 1-9 untuk navigasi cepat.');
+        })();
+    </script>
+</body>
+</html>
